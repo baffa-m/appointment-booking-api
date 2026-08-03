@@ -1,7 +1,11 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from fastapi.security import OAuth2PasswordBearer
 from app.core.config import settings 
 from app.db.session import engine, Base
+from app.routers import auth, users, providers, availability
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,8 +21,16 @@ app = FastAPI(
     title="Appointment Booking API",
     description="Multi-provider appointment Booking",
     version="0.1.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    swagger_ui_parameters={"persistAuthorization": True},
+
 )
+
+app.include_router(auth.router)
+app.include_router(users.router)
+app.include_router(providers.router)
+app.include_router(availability.router)
+
 
 @app.get("/health", tags=["health"])
 async def health_check() -> dict[str, str]:
