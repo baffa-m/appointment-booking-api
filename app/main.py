@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.security import OAuth2PasswordBearer
 from app.core.config import settings 
 from app.db.session import engine, Base
-from app.routers import auth, users, providers, availability
+from app.routers import auth, users, providers, availability, appointments
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
@@ -30,6 +30,7 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(providers.router)
 app.include_router(availability.router)
+app.include_router(appointments.router)
 
 
 @app.get("/health", tags=["health"])
