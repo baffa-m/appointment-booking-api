@@ -4,7 +4,7 @@ from datetime import date
 from app.db.session import get_db
 from app.schemas.availability import AvailabilityCreate, AvailabilityResponse, SlotResponse
 from app.repositories.availability_repository import availability_repository
-from app.repositories.provider_repository import provider_reposiotry
+from app.repositories.provider_repository import provider_repository
 from app.core.dependencies import require_provider
 from app.models.user import User
 from app.models.availability import DayOfWeek
@@ -28,7 +28,7 @@ async def set_availability(
     Set availability for a specific day of the week.
     One schedule per day — replaces existing if already set.
     """
-    provider = await provider_reposiotry.get_by_user_id(db, current_user.id)
+    provider = await provider_repository.get_by_user_id(db, current_user.id)
     if not provider:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -64,7 +64,7 @@ async def get_my_availability(
 ) -> list[AvailabilityResponse]:
     """Get the current provider's full weekly schedule"""
     
-    provider = await provider_reposiotry.get_by_user_id(db, current_user.id)
+    provider = await provider_repository.get_by_user_id(db, current_user.id)
     if not provider:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -89,7 +89,7 @@ async def get_available_slots(
 
     Query param: ?date=2026-08-03
     """
-    provider = await provider_reposiotry.get_by_id(db, provider_id)
+    provider = await provider_repository.get_by_id(db, provider_id)
     if not provider: 
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
                             detail="Provider not found")

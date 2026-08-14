@@ -4,7 +4,7 @@ from datetime import timedelta
 from app.models.appointments import AppointmentStatus, Appointment
 from app.models.user import User, UserRole
 from app.repositories.appointment_repository import appointment_repository
-from app.repositories.provider_repository import provider_reposiotry
+from app.repositories.provider_repository import provider_repository
 from app.repositories.availability_repository import availability_repository
 from app.schemas.appointment import AppointmentCreate, AppointmentCancel
 from app.models.availability import DayOfWeek
@@ -37,7 +37,7 @@ class AppointmentService:
             )
             
         # the provider must also exist for the appointment to take place
-        provider = await provider_reposiotry.get_by_id(db, data.provider_id)
+        provider = await provider_repository.get_by_id(db, data.provider_id)
         if not provider:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,

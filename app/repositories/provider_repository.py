@@ -77,4 +77,4 @@ class ProviderRepository:
         await db.refresh(provider)
         return provider
         
-provider_reposiotry = ProviderRepository()
+provider_repository = ProviderRepository()
